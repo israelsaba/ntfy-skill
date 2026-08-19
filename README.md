@@ -47,6 +47,10 @@ cp -R ntfy-skill/. ~/.config/opencode/skills/ntfy/
 
 The same directory can be copied to `~/.hermes/skills/ntfy/`, `~/.claude/skills/ntfy/`, or `~/.codex/skills/ntfy/`. Start a new agent session after installation.
 
+## Safe Permissions
+
+The skill needs outbound HTTPS access only to the approved ntfy server, read access to the named OS credential-store entry, and no broad filesystem, browser, or elevated permissions. Allow the helper to read only the configured token at runtime. Do not grant an agent permission to read arbitrary keychain entries, print secrets, or write notification credentials to files.
+
 ## Configure Credentials Safely
 
 The skill defaults to the ntfy cloud at `https://ntfy.sh` and requires a user-selected topic. Store tokens in the operating system credential store:
