@@ -28,7 +28,6 @@ timestamp: 2026-08-19T00:00:00-03:00
                               /$$  | $$
                              |  $$$$$$/
                               \______/
-
 ```
 
 This repository publishes the `ntfy` Agent Skill. It helps agents forecast task duration, decide when a notification is useful, and send completion, failure, or blocked-state updates through ntfy without putting tokens in files, prompts, logs, URLs, or messages.
