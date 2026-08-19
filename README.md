@@ -2,11 +2,34 @@
 type: knowledge_bundle_index
 title: ntfy Agent Skill
 description: An Agent Skill for safe task-completion notifications through ntfy.sh or an approved self-hosted ntfy server.
-tags: [agent-skills, ntfy, notifications, keychain, secret-management, task-automation]
+tags:
+  [
+    agent-skills,
+    ntfy,
+    notifications,
+    keychain,
+    secret-management,
+    task-automation,
+  ]
 timestamp: 2026-08-19T00:00:00-03:00
 ---
 
 # ntfy Agent Skill
+
+```
+             /$$      /$$$$$$                           /$$       /$$ /$$ /$$
+            | $$     /$$__  $$                         | $$      |__/| $$| $$
+ /$$$$$$$  /$$$$$$  | $$  \__//$$   /$$        /$$$$$$$| $$   /$$ /$$| $$| $$
+| $$__  $$|_  $$_/  | $$$$   | $$  | $$       /$$_____/| $$  /$$/| $$| $$| $$
+| $$  \ $$  | $$    | $$_/   | $$  | $$      |  $$$$$$ | $$$$$$/ | $$| $$| $$
+| $$  | $$  | $$ /$$| $$     | $$  | $$       \____  $$| $$_  $$ | $$| $$| $$
+| $$  | $$  |  $$$$/| $$     |  $$$$$$$       /$$$$$$$/| $$ \  $$| $$| $$| $$
+|__/  |__/   \___/  |__/      \____  $$      |_______/ |__/  \__/|__/|__/|__/
+                              /$$  | $$
+                             |  $$$$$$/
+                              \______/
+
+```
 
 This repository publishes the `ntfy` Agent Skill. It helps agents forecast task duration, decide when a notification is useful, and send completion, failure, or blocked-state updates through ntfy without putting tokens in files, prompts, logs, URLs, or messages.
 
@@ -62,12 +85,12 @@ Stable releases use `vMAJOR.MINOR.PATCH` tags and GitHub release notes. Install 
 
 ## Sources
 
-| Source | Claim supported |
-| --- | --- |
-| [ntfy publishing documentation](https://docs.ntfy.sh/publish/) | HTTP publishing, topic security, tokens, authentication, and HTTPS requirements |
-| [ntfy installation documentation](https://docs.ntfy.sh/install/) | ntfy CLI, server, and client installation options |
-| [Microsoft SecretManagement](https://learn.microsoft.com/en-us/powershell/utility-modules/secretmanagement/overview) | Windows secret-vault workflow |
-| [OpenCode skills documentation](https://opencode.ai/docs/skills/) | Agent skill discovery and `SKILL.md` conventions |
+| Source                                                                                                               | Claim supported                                                                 |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [ntfy publishing documentation](https://docs.ntfy.sh/publish/)                                                       | HTTP publishing, topic security, tokens, authentication, and HTTPS requirements |
+| [ntfy installation documentation](https://docs.ntfy.sh/install/)                                                     | ntfy CLI, server, and client installation options                               |
+| [Microsoft SecretManagement](https://learn.microsoft.com/en-us/powershell/utility-modules/secretmanagement/overview) | Windows secret-vault workflow                                                   |
+| [OpenCode skills documentation](https://opencode.ai/docs/skills/)                                                    | Agent skill discovery and `SKILL.md` conventions                                |
 
 ## License
 
