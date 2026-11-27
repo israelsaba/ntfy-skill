@@ -1,0 +1,34 @@
+{
+  "name": "opencode-ntfy",
+  "version": "1.0.0",
+  "description": "OpenCode V2 plugin for safe ntfy task-completion notifications with native TUI setup and pending-message display",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./tui": "./dist/tui.js",
+    "./rpc": "./dist/rpc.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "biome check src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.6",
+    "@opentui/core": "^0.8.3",
+    "@opentui/solid": "^0.8.3",
+    "@types/node": "^22.0.0",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0",
+    "vitest": "^5.0.0"
+  }
+}

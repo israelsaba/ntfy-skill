@@ -29,6 +29,12 @@ timestamp: 2026-08-19T00:00:00-03:00
                              |  $$$$$$/
                               \______/
 ```
+![CI](https://github.com/israelsaba/ntfy-skill/actions/workflows/ci.yml/badge.svg)
+![CodeQL](https://github.com/israelsaba/ntfy-skill/actions/workflows/codeql.yml/badge.svg)
+![OpenCode V2](https://img.shields.io/badge/OpenCode-V2%20Compatible-blue.svg)
+![Release](https://img.shields.io/github/v/release/israelsaba/ntfy-skill)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
 This repository publishes the `ntfy` Agent Skill. It helps agents forecast task duration, decide when a notification is useful, and send completion, failure, or blocked-state updates through ntfy without putting tokens in files, prompts, logs, URLs, or messages.
 

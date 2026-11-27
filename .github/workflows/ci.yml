@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Check
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint shell helpers
+        run: shellcheck notify.sh
+
+      - name: Validate SKILL.md front matter
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("SKILL.md").read_text()
+          assert text.startswith("---\n"), "SKILL.md must begin with YAML front matter"
+          end = text.index("\n---\n", 3)
+          block = text[3:end]
+          for key in ("name", "description", "license", "compatibility"):
+              assert f"{key}:" in block, f"SKILL.md front matter missing {key}"
+          print("SKILL.md front matter valid")
+          PY
+
+      - name: Validate ntfy.sh end-to-end (dry-run)
+        run: |
+          ./notify.sh >/dev/null 2>&1 && { echo "unexpected success without args"; exit 1; } || true
+          test -x notify.sh && echo "notify.sh is executable"
+

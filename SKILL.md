@@ -114,7 +114,36 @@ Use a local wrapper that reads the token from the credential store at runtime. T
 
 The standard cloud endpoint is `https://ntfy.sh`. Use a self-hosted endpoint only when the user supplies or approves it. Include concise status, task name, and next action in the message. Never include secrets, private source text, or full command output by default.
 
-On Windows, run `.
+On Windows, run `notify.ps1` with the same `NTFY_*` environment variables.
+
+## OpenCode V2 Plugin
+
+The `opencode-ntfy/` directory ships an OpenCode V2 plugin package that registers
+the `ntfy_notify` tool and a native TUI:
+
+- **Native setup** (`/ntfy setup`): interactively collects the server URL, topic,
+  and API token from the user when ntfy is not yet configured, then stores the
+  token in the macOS Keychain.
+- **Native pending display**: a prompt-footer badge shows `ntfy: N pending`
+  while notifications are in flight.
+- **RPC surface**: `getConfig`, `setConfig`, `storeKeychainSecret`, and `send`,
+  plus `notificationSent`, `notificationPending`, and `missingConfig` events.
+
+Build, lint, and test it with `npm install && npm run build && npm run lint && npm test`.
+
+## Harness Coverage
+
+This skill works on OpenCode, Claude Code, Codex, Hermes, and any agent that
+loads a standard `SKILL.md` and can execute shell commands:
+
+- **OpenCode**: install `opencode-ntfy/` as a V2 plugin (native tool + TUI) or copy
+  the repository into `~/.config/opencode/skills/ntfy/`.
+- **Claude Code**: copy the repository into `~/.claude/skills/ntfy/`.
+- **Codex**: copy the repository into `~/.agents/skills/ntfy/` or
+  `~/.codex/skills/ntfy/`.
+- **Hermes**: copy the repository into `~/.hermes/skills/ntfy/`.
+
+Restart the agent session after installation so the skill definition loads.
 
 ## Notification Content
 
