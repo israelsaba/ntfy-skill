@@ -13,6 +13,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install shellcheck
+        run: |
+          SC_VERSION="stable"
+          case "$(uname -m)" in
+            arm64) SC_ARCH="darwin.aarch64" ;;
+            *)     SC_ARCH="darwin.x86_64" ;;
+          esac
+          curl -sSLo /tmp/shellcheck.tar.xz "https://github.com/koalaman/shellcheck/releases/download/${SC_VERSION}/shellcheck-${SC_VERSION}.${SC_ARCH}.tar.xz"
+          tar -xJf /tmp/shellcheck.tar.xz -C /tmp
+          sudo mv "/tmp/shellcheck-${SC_VERSION}/shellcheck" /usr/local/bin/shellcheck
+          shellcheck --version
+
       - name: Lint shell helpers
         run: shellcheck notify.sh
 
